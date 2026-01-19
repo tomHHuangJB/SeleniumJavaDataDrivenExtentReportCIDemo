@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import util.ExcelUtils;
@@ -46,6 +48,18 @@ public class LoginTest extends BaseTest {
         return rows.toArray(new Object[0][0]);
     }
 
+    // can be used for testing, but will fail since they're not valid credential
+    // for the web app for testing
+    @DataProvider(name = "LoginData2")
+    public Object[][] getData() {
+        return new Object[][] {
+                {"user1", "pass1"},
+                {"user2", "pass2"},
+                {"user3", "pass3"}
+        };
+    }
+
+
     @Test(dataProvider = "LoginData")
     public void testValidLogin(String username, String password) {
         Log.info("Starting login test...");
@@ -76,5 +90,13 @@ public class LoginTest extends BaseTest {
         Log.info("Login test completed.");
         test.info("Login test completed.");
 
+    }
+
+    @Test()
+    // demo loading data in testng2.xml
+    @Parameters({"username", "password"})
+    public void loginTest(@Optional("Username1") String user,
+                          @Optional("Pass1") String pass) {
+        System.out.println("Logging in with Username: " + user + " and Password: " + pass);
     }
 }
