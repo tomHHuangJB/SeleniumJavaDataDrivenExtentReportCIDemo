@@ -10,6 +10,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import util.EmailUtils;
 import util.ExtentReportManager;
 import util.Log;
 
@@ -31,6 +32,8 @@ public class BaseTest {
         if (extent != null) {
             extent.flush();
         }
+        String reportPath = ExtentReportManager.reportPath;
+        EmailUtils.sendTestReport(reportPath);
     }
 
     @BeforeMethod
